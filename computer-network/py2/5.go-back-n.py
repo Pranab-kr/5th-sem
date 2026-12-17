@@ -18,7 +18,7 @@ def go_back_n(frames, window_size):
 frames = [1, 2, 3, 4, 5]
 go_back_n(frames, 3)
 
-# Example Output:
+# Output:
 # Sent frame 1
 # Sent frame 2
 # Sent frame 3
@@ -31,5 +31,23 @@ go_back_n(frames, 3)
 # Sent frame 3
 # Sent frame 4
 # Acknowledgement received for frame 2
-# ...
+# Sent frame 3
+# Sent frame 4
+# Sent frame 5
+# Error! Resending from frame 3
+# Sent frame 3
+# Sent frame 4
+# Sent frame 5
+# Acknowledgement received for frame 3
+# Sent frame 4
+# Sent frame 5
+# Error! Resending from frame 4
+# Sent frame 4
+# Sent frame 5
+# Error! Resending from frame 4
+# Sent frame 4
+# Sent frame 5
+# Acknowledgement received for frame 4
+# Sent frame 5
+# Acknowledgement received for frame 5
 # All frames sent successfully.

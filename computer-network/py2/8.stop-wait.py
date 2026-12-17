@@ -24,18 +24,37 @@ def main():
 
 main()
 
-# Example Output:
+# Output:
 # Stop & Wait protocol simulation
+#
+# Sender: Sending frame 0
+# Receiver: Frame 0 lost or Ack not received
+# Sender: Timeout! Resending frame 0
+#
+# Sender: Sending frame 0
+# Receiver: Frame 0 lost or Ack not received
+# Sender: Timeout! Resending frame 0
 #
 # Sender: Sending frame 0
 # Receiver: Frame 0 received successfully
 # Sender: Ack 0 received. Sending next frame.
 #
 # Sender: Sending frame 1
-# Receiver: Frame 1 lost or Ack not received
-# Sender: Timeout! Resending frame 1
-#
-# Sender: Sending frame 1
 # Receiver: Frame 1 received successfully
 # Sender: Ack 1 received. Sending next frame.
-# ...
+#
+# Sender: Sending frame 2
+# Receiver: Frame 2 lost or Ack not received
+# Sender: Timeout! Resending frame 2
+#
+# Sender: Sending frame 2
+# Receiver: Frame 2 received successfully
+# Sender: Ack 2 received. Sending next frame.
+#
+# Sender: Sending frame 3
+# Receiver: Frame 3 received successfully
+# Sender: Ack 3 received. Sending next frame.
+#
+# Sender: Sending frame 4
+# Receiver: Frame 4 received successfully
+# Sender: Ack 4 received. Sending next frame.

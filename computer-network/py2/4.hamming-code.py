@@ -42,6 +42,8 @@ def detect_and_correct(received):
     print "\nError position:", error_position
     if error_position == 0:
         print "No error detected."
+    elif error_position > n:
+        print "Multiple errors detected; cannot correct single bit."
     else:
         print "Error detected at position:", error_position
         if received[error_position] == '0':
@@ -50,14 +52,20 @@ def detect_and_correct(received):
             received[error_position] = '0'
         print "Corrected codeword:", ''.join(received[1:])
 
-data = raw_input("Enter data bits: ")
-codeword = generate_hamming_code(data)
-print "\nGenerated Hamming Code:", codeword
+data = raw_input("Enter data bits: ").strip()
+if not data or set(data) - set("01"):
+    print "Invalid input! Enter binary digits only."
+else:
+    codeword = generate_hamming_code(data)
+    print "\nGenerated Hamming Code:", codeword
 
-received = raw_input("Enter received Hamming Code: ")
-detect_and_correct(received)
+    received = raw_input("Enter received Hamming Code: ").strip()
+    if len(received) != len(codeword) or set(received) - set("01"):
+        print "Invalid received Hamming Code!"
+    else:
+        detect_and_correct(received)
 
-# Example Output:
+# Output:
 # Enter data bits: 1011
 #
 # Generated Hamming Code: 1010101

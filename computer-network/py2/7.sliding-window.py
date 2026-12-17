@@ -11,7 +11,7 @@ def sliding_window(frames, window_size):
 frames = [1, 2, 3, 4, 5]
 sliding_window(frames, 3)
 
-# Example Output:
+# Output:
 # Sending frames [1, 2, 3]
 # Acknowledgement received for frames [1, 2, 3]
 # Sending frames [4, 5]

@@ -20,16 +20,19 @@ def selective_repeat(frames, window_size):
 frames = [1, 2, 3, 4, 5]
 selective_repeat(frames, 3)
 
-# Example Output:
+# Output:
 # Sent frame 1
 # Acknowledgement received for frame 1
 # Sent frame 2
 # Acknowledgement received for frame 2
 # Sent frame 3
-# Error in frame 3 - will retransmit
+# Acknowledgement received for frame 3
 # Sent frame 4
 # Error in frame 4 - will retransmit
 # Sent frame 5
 # Acknowledgement received for frame 5
-# ...
+# Sent frame 4
+# Error in frame 4 - will retransmit
+# Sent frame 4
+# Acknowledgement received for frame 4
 # All frames sent successfully.

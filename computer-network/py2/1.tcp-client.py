@@ -9,5 +9,5 @@ data = client_socket.recv(1024)
 print "Received from Server:", data
 client_socket.close()
 
-# Example Output:
+# Output:
 # Received from Server: Hello from Server!

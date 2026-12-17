@@ -9,37 +9,44 @@ def xor_operation(a, b):
     return result
 
 def modulo2_division(data, generator):
-    generator_length = len(generator)
-    temp = data[:generator_length]
-    while generator_length < len(data):
+    gen_len = len(generator)
+    pick = gen_len
+    temp = data[:pick]
+    while pick < len(data):
         if temp[0] == '1':
-            temp = xor_operation(generator, temp) + data[generator_length]
+            temp = xor_operation(generator, temp) + data[pick]
         else:
-            temp = xor_operation('0' * generator_length, temp) + data[generator_length]
-        generator_length += 1
+            temp = xor_operation('0' * gen_len, temp) + data[pick]
+        pick += 1
     if temp[0] == '1':
         temp = xor_operation(generator, temp)
     else:
-        temp = xor_operation('0' * generator_length, temp)
+        temp = xor_operation('0' * gen_len, temp)
     return temp
 
-data = input("Enter data bits: ")
-generator = input("Enter generator bits: ")
-appended_data = data + '0' * (len(generator) - 1)
-remainder = modulo2_division(appended_data, generator)
-codeword = data + remainder
-print("\nCRC Remainder:", remainder)
-print("Transmitted Codeword:", codeword)
-
-receiver = input("\nEnter received codeword: ")
-check_remainder = modulo2_division(receiver, generator)
-print("Receiver Remainder:", check_remainder)
-if '1' in check_remainder:
-    print("Error detected in received data.")
+data = input("Enter data bits: ").strip()
+generator = input("Enter generator bits: ").strip()
+if not data or not generator or len(generator) < 2 or set(data + generator) - set("01"):
+    print("Invalid input! Enter binary strings only (generator length >= 2).")
 else:
-    print("No error detected. Data received correctly.")
+    appended_data = data + '0' * (len(generator) - 1)
+    remainder = modulo2_division(appended_data, generator)
+    codeword = data + remainder
+    print("\nCRC Remainder:", remainder)
+    print("Transmitted Codeword:", codeword)
 
-# Example Output:
+    receiver = input("\nEnter received codeword: ").strip()
+    if len(receiver) < len(generator) or set(receiver) - set("01"):
+        print("Invalid received codeword!")
+    else:
+        check_remainder = modulo2_division(receiver, generator)
+        print("Receiver Remainder:", check_remainder)
+        if '1' in check_remainder:
+            print("Error detected in received data.")
+        else:
+            print("No error detected. Data received correctly.")
+
+# Output:
 # Enter data bits: 1101011011
 # Enter generator bits: 10011
 #

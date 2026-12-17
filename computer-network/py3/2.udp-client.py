@@ -7,5 +7,5 @@ data, addr = client_socket.recvfrom(1024)
 print("Received from Server:", data.decode())
 client_socket.close()
 
-# Example Output:
+# Output:
 # Received from Server: Hello from UDP Server!
