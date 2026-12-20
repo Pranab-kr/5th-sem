@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Job Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #1a5276;
+            font-weight: bold;
+        }
+        form {
+            width: 360px;
+            margin: auto;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin: 6px 4px 0 0;
+        }
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 7px 16px;
+            margin: 0 4px;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Online Job Application Form</h2>
+
+    <form novalidate onsubmit="return validateForm();">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name">
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email">
+
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" name="phone">
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob">
+
+        <label for="qualification">Qualification:</label>
+        <select id="qualification" name="qualification">
+            <option value="">-- Select --</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="BCA">BCA</option>
+            <option value="M.Tech">M.Tech</option>
+            <option value="MCA">MCA</option>
+        </select>
+
+        <label for="position">Position Applied For:</label>
+        <select id="position" name="position">
+            <option value="">-- Select --</option>
+            <option value="Software Developer">Software Developer</option>
+            <option value="Web Designer">Web Designer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Tester">Tester</option>
+        </select>
+
+        <label for="experience">Experience (Years):</label>
+        <input type="number" id="experience" name="experience" min="0">
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+
+        <div class="buttons">
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var phone = document.getElementById("phone").value.trim();
+            var gender = document.querySelector('input[name="gender"]:checked');
+            var dob = document.getElementById("dob").value;
+            var qualification = document.getElementById("qualification").value;
+            var position = document.getElementById("position").value;
+            var experience = document.getElementById("experience").value.trim();
+            var address = document.getElementById("address").value.trim();
+
+            var namePattern = /^[A-Za-z ]+$/;
+            var emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            var phonePattern = /^[0-9]{10}$/;
+
+            if (name === "" || !namePattern.test(name)) {
+                alert("Please enter a valid full name (letters only).");
+                document.getElementById("name").focus();
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                document.getElementById("email").focus();
+                return false;
+            }
+
+            if (!phonePattern.test(phone)) {
+                alert("Please enter a valid 10-digit phone number.");
+                document.getElementById("phone").focus();
+                return false;
+            }
+
+            if (!gender) {
+                alert("Please select your gender.");
+                return false;
+            }
+
+            if (dob === "") {
+                alert("Please select your date of birth.");
+                document.getElementById("dob").focus();
+                return false;
+            }
+
+            if (qualification === "") {
+                alert("Please select your qualification.");
+                document.getElementById("qualification").focus();
+                return false;
+            }
+
+            if (position === "") {
+                alert("Please select a position.");
+                document.getElementById("position").focus();
+                return false;
+            }
+
+            if (experience === "" || Number(experience) < 0) {
+                alert("Please enter valid years of experience (0 or more).");
+                document.getElementById("experience").focus();
+                return false;
+            }
+
+            if (address === "") {
+                alert("Please enter your address.");
+                document.getElementById("address").focus();
+                return false;
+            }
+
+            alert("Job application submitted successfully!");
+            return true;
+        }
+    </script>
+</body>
+</html>

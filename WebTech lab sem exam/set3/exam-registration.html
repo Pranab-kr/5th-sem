@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Examination Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #1a5276;
+            font-weight: bold;
+        }
+        form {
+            width: 360px;
+            margin: auto;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin: 6px 4px 0 0;
+        }
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 7px 16px;
+            margin: 0 4px;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Examination Registration Form</h2>
+
+    <form onsubmit="return validateForm();">
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" name="name">
+
+        <label for="roll">Roll Number:</label>
+        <input type="text" id="roll" name="roll">
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email">
+
+        <label for="mobile">Mobile Number:</label>
+        <input type="text" id="mobile" name="mobile">
+
+        <label for="dept">Department:</label>
+        <select id="dept" name="dept">
+            <option value="">-- Select --</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+        </select>
+
+        <label for="sem">Semester:</label>
+        <select id="sem" name="sem">
+            <option value="">-- Select --</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+        </select>
+
+        <label>Subjects:</label>
+        <input type="checkbox" name="subject" value="Web Tech"> Web Tech
+        <input type="checkbox" name="subject" value="CN"> CN
+        <input type="checkbox" name="subject" value="AI"> AI
+        <input type="checkbox" name="subject" value="DBMS"> DBMS
+
+        <label>Exam Type:</label>
+        <input type="radio" name="examType" value="Regular"> Regular
+        <input type="radio" name="examType" value="Backlog"> Backlog
+
+        <div class="buttons">
+            <input type="submit" value="Register">
+            <input type="reset" value="Reset">
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var roll = document.getElementById("roll").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var mobile = document.getElementById("mobile").value.trim();
+            var dept = document.getElementById("dept").value;
+            var sem = document.getElementById("sem").value;
+            var subjects = document.querySelectorAll('input[name="subject"]:checked');
+            var examType = document.querySelector('input[name="examType"]:checked');
+
+            var namePattern = /^[A-Za-z ]+$/;
+            var rollPattern = /^[A-Za-z0-9]+$/;
+            var emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            var mobilePattern = /^[0-9]{10}$/;
+
+            if (name === "" || !namePattern.test(name)) {
+                alert("Please enter a valid student name (letters only).");
+                document.getElementById("name").focus();
+                return false;
+            }
+
+            if (roll === "" || !rollPattern.test(roll)) {
+                alert("Please enter a valid roll number (letters and digits only).");
+                document.getElementById("roll").focus();
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                document.getElementById("email").focus();
+                return false;
+            }
+
+            if (!mobilePattern.test(mobile)) {
+                alert("Please enter a valid 10-digit mobile number.");
+                document.getElementById("mobile").focus();
+                return false;
+            }
+
+            if (dept === "") {
+                alert("Please select a department.");
+                document.getElementById("dept").focus();
+                return false;
+            }
+
+            if (sem === "") {
+                alert("Please select a semester.");
+                document.getElementById("sem").focus();
+                return false;
+            }
+
+            if (subjects.length === 0) {
+                alert("Please select at least one subject.");
+                return false;
+            }
+
+            if (!examType) {
+                alert("Please select an exam type.");
+                return false;
+            }
+
+            alert("Examination registration successful!");
+            return true;
+        }
+    </script>
+</body>
+</html>

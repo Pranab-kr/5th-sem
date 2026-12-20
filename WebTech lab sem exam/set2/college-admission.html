@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Admission Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #1a5276;
+            font-weight: bold;
+        }
+        form {
+            width: 360px;
+            margin: auto;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin: 6px 4px 0 0;
+        }
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 7px 16px;
+            margin: 0 4px;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>College Admission Registration Form</h2>
+
+    <form novalidate onsubmit="return validateForm();">
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" name="studentName">
+
+        <label for="fatherName">Father's Name:</label>
+        <input type="text" id="fatherName" name="fatherName">
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob">
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email">
+
+        <label for="mobile">Mobile Number:</label>
+        <input type="text" id="mobile" name="mobile">
+
+        <label for="course">Course Applied:</label>
+        <select id="course" name="course">
+            <option value="">-- Select --</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Sc">B.Sc</option>
+            <option value="MCA">MCA</option>
+        </select>
+
+        <label for="percentage">12th Percentage (%):</label>
+        <input type="number" id="percentage" name="percentage" step="0.01">
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+
+        <div class="buttons">
+            <input type="submit" value="Register">
+            <input type="reset" value="Reset">
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            var studentName = document.getElementById("studentName").value.trim();
+            var fatherName = document.getElementById("fatherName").value.trim();
+            var dob = document.getElementById("dob").value;
+            var gender = document.querySelector('input[name="gender"]:checked');
+            var email = document.getElementById("email").value.trim();
+            var mobile = document.getElementById("mobile").value.trim();
+            var course = document.getElementById("course").value;
+            var percentage = document.getElementById("percentage").value.trim();
+            var address = document.getElementById("address").value.trim();
+
+            var namePattern = /^[A-Za-z ]+$/;
+            var emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            var mobilePattern = /^[0-9]{10}$/;
+
+            if (studentName === "" || !namePattern.test(studentName)) {
+                alert("Please enter a valid student name (letters only).");
+                document.getElementById("studentName").focus();
+                return false;
+            }
+
+            if (fatherName === "" || !namePattern.test(fatherName)) {
+                alert("Please enter a valid father's name (letters only).");
+                document.getElementById("fatherName").focus();
+                return false;
+            }
+
+            if (dob === "") {
+                alert("Please select date of birth.");
+                document.getElementById("dob").focus();
+                return false;
+            }
+
+            if (!gender) {
+                alert("Please select gender.");
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                document.getElementById("email").focus();
+                return false;
+            }
+
+            if (!mobilePattern.test(mobile)) {
+                alert("Please enter a valid 10-digit mobile number.");
+                document.getElementById("mobile").focus();
+                return false;
+            }
+
+            if (course === "") {
+                alert("Please select a course.");
+                document.getElementById("course").focus();
+                return false;
+            }
+
+            if (percentage === "" || Number(percentage) < 0 || Number(percentage) > 100) {
+                alert("Please enter a valid percentage between 0 and 100.");
+                document.getElementById("percentage").focus();
+                return false;
+            }
+
+            if (address === "") {
+                alert("Please enter your address.");
+                document.getElementById("address").focus();
+                return false;
+            }
+
+            alert("Admission registration successful!");
+            return true;
+        }
+    </script>
+</body>
+</html>

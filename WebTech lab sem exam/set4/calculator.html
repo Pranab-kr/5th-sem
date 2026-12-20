@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #1a5276;
+            font-weight: bold;
+        }
+        .calc {
+            width: 280px;
+            margin: auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 6px;
+            margin: 5px 0 10px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 44px;
+            padding: 8px;
+            margin: 4px 2px;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        #result {
+            font-weight: bold;
+            color: #1a5276;
+        }
+    </style>
+</head>
+<body>
+    <h2>Simple Calculator</h2>
+
+    <div class="calc">
+        <label for="num1">First Number:</label>
+        <input type="text" id="num1">
+
+        <label for="num2">Second Number:</label>
+        <input type="text" id="num2">
+
+        <div>
+            <button onclick="calculate('+')">+</button>
+            <button onclick="calculate('-')">-</button>
+            <button onclick="calculate('*')">*</button>
+            <button onclick="calculate('/')">/</button>
+            <button onclick="clearCalc()">C</button>
+        </div>
+
+        <p id="result">Result: </p>
+    </div>
+
+    <script>
+        function calculate(op) {
+            var val1 = document.getElementById("num1").value.trim();
+            var val2 = document.getElementById("num2").value.trim();
+            var a = Number(val1);
+            var b = Number(val2);
+            var resultText = document.getElementById("result");
+
+            if (val1 === "" || val2 === "" || isNaN(a) || isNaN(b)) {
+                resultText.innerText = "Result: Please enter valid numbers.";
+                return;
+            }
+
+            var res;
+            if (op === '+') {
+                res = a + b;
+            } else if (op === '-') {
+                res = a - b;
+            } else if (op === '*') {
+                res = a * b;
+            } else if (op === '/') {
+                if (b === 0) {
+                    resultText.innerText = "Result: Cannot divide by zero.";
+                    return;
+                }
+                res = a / b;
+            }
+
+            resultText.innerText = "Result: " + res;
+        }
+
+        function clearCalc() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("result").innerText = "Result: ";
+        }
+    </script>
+</body>
+</html>
