@@ -29,7 +29,7 @@ if __name__ == "__main__":
         variable_type="real",
         variable_boundaries=varbound,
         algorithm_parameters=params,
-        convergence_curve=False,
+        convergence_curve=True,
         progress_bar=False,
     )
     model.run()
@@ -51,3 +51,4 @@ if __name__ == "__main__":
 #
 # Best solution x = 0.023175
 # Maximum f(x) = -(x + 3)^2 = -9.139590
+# (Also displays the convergence curve graph of minimized (x + 3)^2 -> 9.0 inline in Jupyter or in a popup window.)

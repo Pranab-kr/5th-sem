@@ -21,9 +21,7 @@ installing anything. Others need external libraries installed BEFORE you run the
 -------------------------------------
   - 06_tic_tac_toe_computer_vs_computer.py : numpy
   - 09_gaussian_naive_bayes_scratch.py     : numpy, scikit-learn
-  - 10_decision_tree_scratch.py            : numpy, pandas, scikit-learn
-                                             (+ keep diabetes.csv in the same folder;
-                                              falls back to load_diabetes() if missing)
+  - 10_decision_tree_scratch.py            : numpy, scikit-learn
   - 12_genetic_algorithm.py                : numpy, geneticalgorithm, matplotlib
   - 14_breast_cancer_decision_tree.py      : numpy, scikit-learn, matplotlib
 
@@ -34,11 +32,10 @@ Paste the command into the FIRST cell of your notebook and run it BEFORE writing
 or running your program code.
 
 Install all required libraries at once:
-  !pip install numpy pandas scikit-learn matplotlib geneticalgorithm
+  !pip install numpy scikit-learn matplotlib geneticalgorithm
 
 Or install only the library you need for your question:
   !pip install numpy
-  !pip install pandas
   !pip install scikit-learn
   !pip install matplotlib
   !pip install geneticalgorithm
@@ -53,22 +50,18 @@ then go to Kernel -> Restart Kernel and re-run your code cell.
 
 4. HOW TO INSTALL IN TERMINAL / ANACONDA PROMPT (IF RUNNING .py FILES)
 ----------------------------------------------------------------------
-  pip install numpy pandas scikit-learn matplotlib geneticalgorithm
+  pip install numpy scikit-learn matplotlib geneticalgorithm
 
 (Or install individually: pip install <package-name>)
 
 
 5. QUICK JUPYTER NOTEBOOK TIPS (IF PASTING .py CODE INTO A CELL)
 ----------------------------------------------------------------
-  - In 10_decision_tree_scratch.py:
-      "__file__" does not exist inside a Jupyter cell.
-      Replace the csv_path line with:
-          csv_path = "diabetes.csv"
-      (and make sure diabetes.csv is uploaded to the same notebook folder).
+  - All 14 scripts work as-is inside Jupyter Notebook cells (no "__file__" paths
+    or CSV uploads required).
 
-  - In 14_breast_cancer_decision_tree.py:
-      Uses plt.show() directly, so it works as-is in Jupyter Notebook and
-      displays the decision tree plot inline under the cell.
+  - 14_breast_cancer_decision_tree.py and 12_genetic_algorithm.py call plt.show(),
+    so their plots render inline directly under the cell in Jupyter Notebook.
 
   - Remember: "!pip install ..." only works inside Jupyter/Colab cells.
     Do NOT keep "!pip install ..." inside a normal .py script (it causes a SyntaxError).

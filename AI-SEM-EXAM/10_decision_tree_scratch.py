@@ -1,9 +1,7 @@
 # Question 10: Construct a Decision Tree classification model from scratch using Python and a suitable dataset. Implement the necessary splitting mechanism, generate the decision tree, and demonstrate its ability to classify unseen instances.
-# Uses diabetes.csv (matching ai-python/last-codes/3.decision-tree.py) with load_diabetes() fallback.
+# Uses sklearn.datasets.load_diabetes() directly (binarized at the median target).
 
-import os
 import numpy as np
-import pandas as pd
 from sklearn.datasets import load_diabetes
 from sklearn.model_selection import train_test_split
 from sklearn import metrics
@@ -51,22 +49,16 @@ def print_tree(tree, names, indent=""):
     if not isinstance(tree, dict):
         print(f"{indent}-> Class {tree}")
         return
-    print(f"{indent}if {names[tree['feat']]} <= {tree['thr']:.2f}:")
+    print(f"{indent}if {names[tree['feat']]} <= {tree['thr']:.4f}:")
     print_tree(tree["left"], names, indent + "  ")
     print(f"{indent}else:")
     print_tree(tree["right"], names, indent + "  ")
 
 
 if __name__ == "__main__":
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "diabetes.csv")
-    if os.path.exists(csv_path):
-        cols = ["pregnant", "glucose", "bp", "skin", "insulin", "bmi", "pedigree", "age", "label"]
-        df = pd.read_csv(csv_path, header=None, names=cols)
-        feat_names = ["pregnant", "insulin", "bmi", "age", "glucose", "bp", "pedigree"]
-        X, y = df[feat_names].to_numpy(float), df["label"].to_numpy(int)
-    else:
-        d = load_diabetes()
-        feat_names, X, y = list(d.feature_names), d.data, (d.target >= np.median(d.target)).astype(int)
+    d = load_diabetes()
+    feat_names = list(d.feature_names)
+    X, y = d.data, (d.target >= np.median(d.target)).astype(int)
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1)
     tree = build_tree(X_train, y_train, max_depth=3)
@@ -80,28 +72,28 @@ if __name__ == "__main__":
 # ==================================================
 # Example Output:
 # ==================================================
-# if glucose <= 127.00:
-#   if bmi <= 26.40:
-#     if bmi <= 0.00:
+# if s5 <= -0.0006:
+#   if bmi <= 0.0056:
+#     if bp <= -0.0126:
 #       -> Class 0
 #     else:
 #       -> Class 0
 #   else:
-#     if age <= 27.00:
-#       -> Class 0
+#     if bmi <= 0.0542:
+#       -> Class 1
 #     else:
 #       -> Class 0
 # else:
-#   if bmi <= 28.00:
-#     if glucose <= 145.00:
+#   if bmi <= 0.0067:
+#     if bp <= -0.0470:
 #       -> Class 0
 #     else:
-#       -> Class 0
+#       -> Class 1
 #   else:
-#     if glucose <= 158.00:
+#     if bp <= 0.0322:
 #       -> Class 1
 #     else:
 #       -> Class 1
 #
-# Accuracy: 0.7706
-# Unseen sample: {'pregnant': 7.0, 'insulin': 135.0, 'bmi': 26.0, 'age': 51.0, 'glucose': 136.0, 'bp': 74.0, 'pedigree': 0.647} -> Predicted: 0 | Actual: 0
+# Accuracy: 0.7293
+# Unseen sample: {'age': 0.042, 'sex': -0.045, 'bmi': -0.032, 'bp': -0.062, 's1': 0.08, 's2': 0.051, 's3': 0.056, 's4': -0.01, 's5': 0.045, 's6': -0.059} -> Predicted: 0 | Actual: 0
