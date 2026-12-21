@@ -67,11 +67,8 @@ then go to Kernel -> Restart Kernel and re-run your code cell.
       (and make sure diabetes.csv is uploaded to the same notebook folder).
 
   - In 14_breast_cancer_decision_tree.py:
-      "__file__" does not exist inside a Jupyter cell.
-      Replace the out_img line with:
-          out_img = "breast_cancer_decision_tree.png"
-      (Optional) To show the decision tree inline in Jupyter instead of only saving
-      a PNG, remove `matplotlib.use("Agg")` and replace `plt.close()` with `plt.show()`.
+      Uses plt.show() directly, so it works as-is in Jupyter Notebook and
+      displays the decision tree plot inline under the cell.
 
   - Remember: "!pip install ..." only works inside Jupyter/Colab cells.
     Do NOT keep "!pip install ..." inside a normal .py script (it causes a SyntaxError).

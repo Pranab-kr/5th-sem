@@ -1,10 +1,6 @@
 # Question 14: Develop a machine learning application using the Breast Cancer dataset available in sklearn.datasets to classify tumors as malignant or benign. Perform data preprocessing, divide the dataset into training and testing subsets, train a Decision Tree classifier, and evaluate its predictive performance using suitable evaluation metrics. Visualize the constructed decision tree and interpret its major decision rules and feature-based splits.
 
-import os
 import numpy as np
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
@@ -34,13 +30,10 @@ print("Top Features:", [(n, round(float(s), 4)) for n, s in top])
 root_f, root_t = features[clf.tree_.feature[0]], clf.tree_.threshold[0]
 print(f"Root split: '{root_f}' <= {root_t:.3f} separates mostly benign (left) vs malignant (right).")
 
-out_img = os.path.join(os.path.dirname(os.path.abspath(__file__)), "breast_cancer_decision_tree.png")
 plt.figure(figsize=(18, 9))
 plot_tree(clf, feature_names=features, class_names=classes, filled=True, rounded=True, fontsize=8)
 plt.tight_layout()
-plt.savefig(out_img, dpi=150)
-plt.close()
-print("Saved tree plot:", out_img)
+plt.show()
 
 
 # ==================================================
@@ -97,4 +90,4 @@ print("Saved tree plot:", out_img)
 #
 # Top Features: [('worst radius', 0.6317), ('worst concave points', 0.1752), ('texture error', 0.075)]
 # Root split: 'worst radius' <= 16.795 separates mostly benign (left) vs malignant (right).
-# Saved tree plot: C:\Users\prana\Downloads\coding\5th-sem\AI-SEM-EXAM\breast_cancer_decision_tree.png
+# (Displays the decision tree plot inline in Jupyter or in a popup window.)
